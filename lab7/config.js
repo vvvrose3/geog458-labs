@@ -7,23 +7,29 @@ var config = {
     showMarkers: true,
     markerColor: '#147d72',
     transitionDuration: 2000, // Milliseconds; try 4000 for a slower flight.
-    title: 'Your Geographic Story',
-    subtitle: 'Replace this with the geographical question your story explores.',
-    byline: 'By Your Name · GEOG 458',
-    footer: 'Add your sources, image credits, and author information here.',
+    title: 'The Journey Upstream',
+    subtitle: "How roads interrupted a salmon's return to Chico Creek",
+    byline: 'Victoria Rose · GEOG 458',
+    footer: `Sources: Suquamish Tribe Salmon Recovery; Great Peninsula Conservancy; Washington State Department of Transportation; PACE Engineers.
+    Images: WSDOT, PACE Engineers.
+    Map: Mapbox GL JS.
+    Author: Victoria Rose, GEOG 458.`,
     // The Seattle coordinates below are examples. Replace them for your own story.
     chapters: [
         {
             id: 'context',
-            label: 'Context',
+            label: 'Chico Bay',
             alignment: 'left', // left, right, center, or full
-            title: '01. Introduce your geographical question',
-            image: '', // Optional local path, e.g. ./images/context.jpg
-            imageAlt: '', // Describe the image when you add one.
-            description: 'TODO: Introduce your topic, study area, and central question. Explain what the reader should notice in this broad map view.',
+            title: '01. A Journey Begins - Chico Bay',
+            image: './images/Chico-Creek-Aerial.jpg',
+            imageAlt: 'Aerial view of Chico Creek and its estuary near Chico Bay.',
+            description: 'Each autumn, thousands of chum salmon return to the waters of Puget Sound to the freshwater streams where they began their lives. ' + 
+            '\n\nAt the mouth of Chico Creek, the freshwater and saltwater meet to create an estuary that provides a safe habitat for the salmon, offering food and shelter. ' + 
+            '\n\nChico Creek supports the largest wild chum salmon run in Kitsap County. The Suquamish Tribe documenting and protecting this vital watershed for decades. ' + 
+            '\n\nBut the journey upstream has not always been an easy one.',
             location: {
-                center: [-122.335, 47.625], // [longitude, latitude]
-                zoom: 10.6,
+                center: [-122.705146, 47.60287], // [longitude, latitude]
+                zoom: 13,
                 pitch: 0,
                 bearing: 0
             },
@@ -33,17 +39,20 @@ var config = {
         },
         {
             id: 'place-one',
-            label: 'Place 1',
+            label: 'The Barrier',
             alignment: 'right',
-            title: '02. Focus on one place',
-            image: '',
-            imageAlt: '',
-            description: 'TODO: Explain why this place matters to your question. Include evidence, identify its source, and connect your explanation to something visible on the map.',
+            title: '02. The River Meets the Highway',
+            image: './images/Existing-barriers-to-fish-at-SR-3-Chico-Creek.png',
+            imageAlt: 'WSDOT map identifying the original fish passage barriers at SR 3 and Chico Way NW.',
+            description: `As salmon travel upstream, the natural river path encounters a landscape that has been transformed by roads and highway infrastructure.
+            \nFor decades, culverts beneath State Route 3 and its surrounding ramps confined Chico Creek to narrow passages. During high flows, fast moving water could prevent fish from passing. Steep drops at other crossings created additional barriers.
+            These structures allowed vehicles to cross the waterway, but interrupted the movement of fish through the watershed.
+            \nThe map above identifies the barriers that existed before the recent restoration project.`,
             location: {
-                center: [-122.3425, 47.6067],
-                zoom: 14,
-                pitch: 35,
-                bearing: -20
+                center: [-122.707134, 47.596283],
+                zoom: 15,
+                pitch: 0,
+                bearing: 0
             },
             mapAnimation: 'flyTo',
             onChapterEnter: [],
@@ -51,15 +60,18 @@ var config = {
         },
         {
             id: 'place-two',
-            label: 'Place 2',
+            label: 'Restoration',
             alignment: 'left',
-            title: '03. Compare a second place',
-            image: '',
-            imageAlt: '',
-            description: 'TODO: Develop the same question through a second location. Explain a similarity, contrast, or connection that the map helps the reader understand.',
+            title: '03. Rebuilding the Crossing',
+            image: './images/completed-bridge.jpg',
+            imageAlt: 'Completed bridge spanning the restored stream corridor at Chico Creek.',
+            description: `Restoring Chico Creek required rethinking how the road and river could coexist.
+            \nBuilding on earlier restoration efforts led by the Suquamish Tribe and Kitsap County, Washington State Department of Transportation (WSDOT) began a major fish-passage improvement project in 2021.
+            Completed in November 2024, the project replaced restrictive crossings with bridges, redesigned highway ramps, and rerouted portions of the creek. Approximately 1,500 feet of stream corridor were restored to an open channel, allowing the creek to flow through a more natural environment.
+            \nRather than forcing the creek through infrastructure, the redesigned highway makes room for the creek.`,
             location: {
-                center: [-122.3344, 47.6456],
-                zoom: 14,
+                center: [-122.707134, 47.596283],
+                zoom: 16,
                 pitch: 40,
                 bearing: 20
             },
@@ -69,15 +81,18 @@ var config = {
         },
         {
             id: 'conclusion',
-            label: 'Conclusion',
+            label: 'Upstream',
             alignment: 'center',
-            title: '04. Bring the story together',
-            image: '',
-            imageAlt: '',
-            description: 'TODO: Return to your central question. Explain what the sequence of places reveals and any limitations of your evidence. Choose a map view that supports your conclusion.',
+            title: '04. The Journey Continues',
+            image: './images/vegetated-stream-channel.jpeg',
+            imageAlt: 'Restored stream channel with woody debris, rocks, and growing vegetation.',
+            description: `With the highway barriers removed, salmon have improved access to habitat farther upstream.
+            \nWSDOT estimates that the project reopened nearly 22 miles of potential fish habitat. In autumn 2024, observers reported an unusually large return of chum salmon to Chico Creek.
+            These observations are encouraging, but the recovery of a watershed depends on more than a single crossing. Healthy spawning grounds, connected tributaries, and continued habitat protection remain essential.
+            \nThe journey of the salmon reminds us that rivers are connected systems. Restoring one interrupted passage can help reconnect a much larger landscape.`,
             location: {
-                center: [-122.286, 47.6505],
-                zoom: 12.8,
+                center: [-122.709590, 47.590094],
+                zoom: 14,
                 pitch: 0,
                 bearing: 0
             },
