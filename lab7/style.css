@@ -1,15 +1,15 @@
 :root {
-    --ink: #153c37;
-    --accent: #147d72;
-    --paper: #fffdf7;
-    --rule: #c7d7ce;
+    --ink: #29382D;
+    --accent: #85465E;
+    --paper: #F7F3ED;
+    --rule: #A4AB93;
 }
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); font-family: system-ui, sans-serif; background: #dce9e5; }
+body { margin: 0; color: var(--ink); font-family: system-ui, sans-serif; background: #D9DED6; }
 body[data-theme="dark"] { --ink: #ecf4ee; --accent: #85dac9; --paper: #19352f; --rule: #506c62; }
 a { color: inherit; text-underline-offset: 4px; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-#map { position: fixed; inset: 0; }
+#map { position: fixed; inset: 0; filter: saturate(60%);}
 #story { position: relative; }
 #header { min-height: 85vh; display: flex; align-items: center; padding: 90px 6vw 50px; background: linear-gradient(90deg, var(--paper), transparent); }
 .intro { max-width: 570px; }
@@ -28,7 +28,16 @@ h1 { margin: 25px 0; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.15; l
 h2 { font-size: 1.6rem; line-height: 1.4; letter-spacing: -.02em; }
 .description { white-space: pre-line; line-height: 1.85; }
 .chapter-card img { display: block; width: 100%; height: auto; margin: 18px 0; }
-/* All starter cards are fully readable. Step 2 adds .is-interactive to the body. */
+
+.hero-media {
+    display: block;
+    width: min(340px, 100%);
+    height: auto;
+    margin: 24px 0 10px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px #153c3720;
+}
+
 .is-interactive .chapter-card { opacity: .55; transition: opacity .3s, border-color .3s; }
 .is-interactive .step.active .chapter-card { opacity: 1; border-color: var(--accent); }
 #chapter-nav { position: fixed; top: 20px; right: 20px; left: 20px; z-index: 2; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 6px; width: fit-content; max-width: calc(100% - 40px); margin-left: auto; border-radius: 8px; background: var(--paper); box-shadow: 0 4px 20px #153c3718; }
@@ -48,4 +57,28 @@ h2 { font-size: 1.6rem; line-height: 1.4; letter-spacing: -.02em; }
 }
 @media (prefers-reduced-motion: reduce) {
     .is-interactive .chapter-card { transition: none; }
+}
+
+
+/* Swimming salmon navigation indicator */
+#nav-salmon {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    font-size: 32px;
+    transform: translateX(-50%);
+    transition: left 0.8s ease-in-out;
+    pointer-events: none;
+}
+
+#nav-salmon span {
+    display: block;
+    transition: transform 0.3s ease;
+    filter: grayscale(100%) brightness(42%) sepia(100%)
+            saturate(225%) hue-rotate(285deg);
+} /* Turning the default emoji color into salmon theme*/
+
+/* Turn the fish toward the right */
+#nav-salmon.swim-right span {
+    transform: scaleX(-1);
 }

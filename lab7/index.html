@@ -10,7 +10,11 @@
 </head>
 <body>
     <div id="map" aria-label="Map for the geographic story"></div>
-    <nav id="chapter-nav" aria-label="Story chapters"></nav>
+    <nav id="chapter-nav" aria-label="Story chapters">
+        <div id="nav-salmon" aria-hidden="true">
+            <span>🐟</span>
+        </div>
+    </nav>
     <p id="map-status" role="status">Loading the map…</p>
     <main id="story">
         <header id="header">
@@ -18,6 +22,7 @@
                 <p class="eyebrow" id="byline"></p>
                 <h1 id="title"></h1>
                 <p class="subtitle" id="subtitle"></p>
+                <img class="hero-media" src="./images/chum-salmon.jpg" alt="Salmon swimming upstream in a creek.">
                 <a class="start-link" href="#features">Scroll to explore ↓</a>
             </div>
         </header>
@@ -160,6 +165,15 @@
                     if (activeIndex >= 0) {
                         (config.chapters[activeIndex].onChapterExit || []).forEach(setLayerOpacity);
                     }
+
+                    // Turn the salmon toward the direction of travel.
+                    const salmon = document.getElementById('nav-salmon');
+                    salmon.classList.toggle('swim-right', index >= activeIndex);
+
+                    // Move the salmon beneath the active navigation link.
+                    salmon.style.left = 
+                        (links[index].offsetLeft + links[index].offsetWidth / 2) + 'px';
+
                     activeIndex = index;
                     steps.forEach((step, i) => step.classList.toggle('active', i === index));
                     links.forEach((link, i) => {
