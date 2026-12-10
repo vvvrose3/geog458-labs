@@ -1,0 +1,492 @@
+{
+  "type": "FeatureCollection",
+  "name": "film_row_sites",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 1,
+        "Site ID": "FR01",
+        "Site name": "Pathé Exchange — early location",
+        "Historical location": "2113 3rd Avenue",
+        "Modern locator / geocode address": "2113 3rd Avenue, Seattle, WA",
+        "Function": "Film distribution exchange",
+        "Building date": "Not verified",
+        "Film-industry evidence": "Before relocation to 2025 Third Avenue in 1922 (per HistoryLink)",
+        "Status evidence": "Historic occupant documented; present structure unverified",
+        "Location precision": "Street address from narrative; geocode before mapping",
+        "Historical information": "Pathé initially operated an exchange here before moving to a purpose-built facility.",
+        "Uncertainty / further verification": "Opening/closing years not directly established; historic building identity and survival unverified.",
+        "Primary source URL": "https://historylink.org/File/20456",
+        "Secondary source URL": null,
+        "osm_type": "relation",
+        "display_name": "Langdon and Anne Simons Senior Apartments, 2113, 3rd Avenue, Central Business District, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "324483917",
+        "class": "building",
+        "type": "yes",
+        "road": "3rd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3434069,
+          47.6134191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 2,
+        "Site ID": "FR02",
+        "Site name": "Pathé Film Exchange building",
+        "Historical location": "2025 3rd Avenue",
+        "Modern locator / geocode address": "2025 3rd Avenue, Seattle, WA",
+        "Function": "Film distribution, storage and preview",
+        "Building date": "Permit 1922; City survey says 1923",
+        "Film-industry evidence": "Pathé moved here in 1922 (HistoryLink)",
+        "Status evidence": "Demolished 2016–2017 (HistoryLink)",
+        "Location precision": "Historic street address; modern parcel differs",
+        "Historical information": "Purpose-built exchange with two nitrate-film vaults, viewing booth, inspection/shipping spaces and poster storage.",
+        "Uncertainty / further verification": "City survey's year-built 1923 conflicts with its own 1922 permit and HistoryLink's 1922 occupancy; verify construction completion.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=757636257",
+        "Secondary source URL": "https://historylink.org/File/20456",
+        "osm_type": "way",
+        "display_name": "2025, 3rd Avenue, Central Business District, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "403466263",
+        "class": "place",
+        "type": "house",
+        "road": "3rd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.341361,
+          47.6125657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 3,
+        "Site ID": "FR03",
+        "Site name": "Film Exchange Building / Canterbury Building",
+        "Historical location": "West side of 2nd Ave, Battery–Wall block",
+        "Modern locator / geocode address": "2415 2nd Avenue, Seattle, WA",
+        "Function": "Multi-tenant film distribution complex",
+        "Building date": "1927–1928 (accounts vary)",
+        "Film-industry evidence": "Major exchanges from late 1920s; Universal remained until 1980 (HistoryLink)",
+        "Status evidence": "Demolished circa 1991–1992; site replaced by Belltown Court",
+        "Location precision": "Representative modern complex address ONLY; digitize historic footprint",
+        "Historical information": "Large multi-studio exchange building with vaults, offices, editing facilities and screening rooms.",
+        "Uncertainty / further verification": "Do not treat 2415 2nd as historical building address or polygon; exact construction/demolition year varies by source.",
+        "Primary source URL": "https://historylink.org/File/20456",
+        "Secondary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=757636257",
+        "osm_type": "way",
+        "display_name": "Belltown Court, 2415, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "323160694",
+        "class": "building",
+        "type": "apartments",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.34755,
+          47.6148825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 4,
+        "Site ID": "FR04",
+        "Site name": "RKO Distributing Company",
+        "Historical location": "2312 2nd Avenue",
+        "Modern locator / geocode address": "2312 2nd Avenue, Seattle, WA",
+        "Function": "Studio film exchange, storage, screening",
+        "Building date": "1928",
+        "Film-industry evidence": "RKO operated here for years; Paramount documented at the building by 1951",
+        "Status evidence": "Building surveyed intact in 2006–07; current condition unverified",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "Earle Morrison-designed Art Deco exchange; distinctive Batchelder tile, storage and exhibition rooms.",
+        "Uncertainty / further verification": "Do not animate 'RKO' as continuously occupying the building through 1951; other firms later used it.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=-631247987",
+        "Secondary source URL": "https://historylink.org/File/20456",
+        "osm_type": "way",
+        "display_name": "2312, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "324103805",
+        "class": "building",
+        "type": "commercial",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.345948,
+          47.6145759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 5,
+        "Site ID": "FR05",
+        "Site name": "B. F. Shearer / Jewel Box / Rendezvous",
+        "Historical location": "2318–2322 2nd Avenue",
+        "Modern locator / geocode address": "2318 2nd Avenue, Seattle, WA",
+        "Function": "Theater equipment and furnishings; private screening; hospitality",
+        "Building date": "1928",
+        "Film-industry evidence": "Shearer from construction through early 1960s; Jewel Box screening room opened 1932",
+        "Status evidence": "Building surveyed as extant but altered in 2006; current condition unverified",
+        "Location precision": "One building containing multiple uses; count once for building analysis",
+        "Historical information": "Shearer supplied theater seats, curtains and equipment; the Jewel Box screened films for theater managers, and Rendezvous was a gathering place.",
+        "Uncertainty / further verification": "Separate business-level records could use same building/site ID; City and HistoryLink provide differing design dates.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=-415248575",
+        "Secondary source URL": "https://historylink.org/File/20456",
+        "osm_type": "node",
+        "display_name": "Cotto, 2318, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "324739979",
+        "class": "amenity",
+        "type": "bar",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Theater services"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3461938,
+          47.614565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 6,
+        "Site ID": "FR06",
+        "Site name": "National Theater Company / Western Poster Company",
+        "Historical location": "2321 2nd Avenue",
+        "Modern locator / geocode address": "2321 2nd Avenue, Seattle, WA",
+        "Function": "Poster company and theater-related supplier",
+        "Building date": "1928",
+        "Film-industry evidence": "Film-related occupants documented for the historical Film Row era; exact years unverified",
+        "Status evidence": "Building surveyed as extant, substantially altered in 2006–07",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "The building housed theater-support businesses rather than a major studio exchange.",
+        "Uncertainty / further verification": "Confirm occupancy dates from Polk directory before assigning a narrower year range.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=1243125093",
+        "Secondary source URL": null,
+        "osm_type": "node",
+        "display_name": "Stylus, 2321, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "322325428",
+        "class": "shop",
+        "type": "beauty",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Theater services"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3465942,
+          47.6143762
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 7,
+        "Site ID": "FR07",
+        "Site name": "Lorraine Hotel / William Tell Hotel",
+        "Historical location": "2327 2nd Avenue",
+        "Modern locator / geocode address": "2327 2nd Avenue, Seattle, WA",
+        "Function": "Hospitality for visiting film-industry workers",
+        "Building date": "1925",
+        "Film-industry evidence": "Film Row visitors and theater managers stayed here during the distribution era",
+        "Status evidence": "Building surveyed as extant in 2007; current use unverified",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "J. Lister Holmes-designed hotel reported to host distributors, theater operators and film personalities.",
+        "Uncertainty / further verification": "Names and ownership changed; do not treat historical 'William Tell' or recent hotel names as current.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=-804031208",
+        "Secondary source URL": "https://historylink.org/File/20456",
+        "osm_type": "node",
+        "display_name": "Hostel Fish, 2327, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "324394107",
+        "class": "tourism",
+        "type": "hostel",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Hospitality"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3467253,
+          47.6144671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 8,
+        "Site ID": "FR08",
+        "Site name": "MGM / Loew's exchange",
+        "Historical location": "2331–2333 2nd Avenue",
+        "Modern locator / geocode address": "2331 2nd Avenue, Seattle, WA",
+        "Function": "Studio distribution and nitrate-film storage",
+        "Building date": "1930 vs 1936 discrepancy in City survey",
+        "Film-industry evidence": "MGM regional film distribution from 1936 to 1950s; later Loew's",
+        "Status evidence": "Building surveyed as highly intact in 2007; current condition unverified",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "Art Deco exterior with buff brick and black terra cotta; original doors reflect seven film-storage vaults.",
+        "Uncertainty / further verification": "City survey lists year built as 1936 but narrative says constructed in 1930; do not resolve without independent records.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=-1548411717",
+        "Secondary source URL": "https://historylink.org/File/20456",
+        "osm_type": "node",
+        "display_name": "Buckley's, 2331, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "325880370",
+        "class": "amenity",
+        "type": "restaurant",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3469171,
+          47.6145851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 9,
+        "Site ID": "FR09",
+        "Site name": "Paramount Pictures exchange",
+        "Historical location": "2330 1st Avenue",
+        "Modern locator / geocode address": "2330 1st Avenue, Seattle, WA",
+        "Function": "Regional studio film distribution",
+        "Building date": "1937",
+        "Film-industry evidence": "Opened/constructed as Paramount exchange in 1937; City purchased property in 1951",
+        "Status evidence": "Historic building surveyed as extant and altered in 2006",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "J. Lister Holmes-designed Streamline Moderne structure; converted to Catholic Seamen's Club after 1956 purchase.",
+        "Uncertainty / further verification": "HistoryLink cites 2332 1st Ave, whereas City historical survey identifies 2330; use city record until reconciled.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=1227800293",
+        "Secondary source URL": "https://historylink.org/File/20456",
+        "osm_type": "node",
+        "display_name": "Ora, 2330, 1st Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "325321470",
+        "class": "amenity",
+        "type": "nightclub",
+        "road": "1st Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3474762,
+          47.6141416
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 10,
+        "Site ID": "FR10",
+        "Site name": "Principal Picture Exchange / National Screen Service",
+        "Historical location": "2420 2nd Avenue",
+        "Modern locator / geocode address": "2420 2nd Avenue, Seattle, WA",
+        "Function": "Independent film exchange and screen/promotion service",
+        "Building date": "1928",
+        "Film-industry evidence": "Occupants documented in the 1920s–1930s (City survey)",
+        "Status evidence": "Building surveyed as extant and altered in mid-2000s",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "Small Art Deco-influenced commercial building supporting distribution and publicity.",
+        "Uncertainty / further verification": "Occupancy dates by individual tenant not established.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=1090798344",
+        "Secondary source URL": null,
+        "osm_type": "way",
+        "display_name": "2420, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "325891834",
+        "class": "building",
+        "type": "yes",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3474516,
+          47.6154333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 11,
+        "Site ID": "FR11",
+        "Site name": "Buena Vista Film Distribution Company",
+        "Historical location": "2332 2nd Avenue",
+        "Modern locator / geocode address": "2332 2nd Avenue, Seattle, WA",
+        "Function": "Studio film distribution (later adaptation)",
+        "Building date": "1918",
+        "Film-industry evidence": "Film distribution use documented in the 1950s",
+        "Status evidence": "Building surveyed as extant and altered in 2007",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "Originally a store, later used as a garage, then Buena Vista film distribution in the 1950s.",
+        "Uncertainty / further verification": "Do not label the site a film exchange in 1918; that is only the building construction year.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=-432064245",
+        "Secondary source URL": null,
+        "osm_type": "node",
+        "display_name": "Rob Roy, 2332, 2nd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "324486236",
+        "class": "amenity",
+        "type": "bar",
+        "road": "2nd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film distribution"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3466051,
+          47.6148035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 12,
+        "Site ID": "FR12",
+        "Site name": "Northwest Film Service / Local Film Delivery",
+        "Historical location": "2330 3rd Avenue",
+        "Modern locator / geocode address": "2330 3rd Avenue, Seattle, WA",
+        "Function": "Film logistics and local delivery",
+        "Building date": "1918",
+        "Film-industry evidence": "Inland Northwest Film Service, Local Film Delivery, Northwest Film Service documented as tenants in 1948",
+        "Status evidence": "Building surveyed as extant and altered in 2006",
+        "Location precision": "Historic street address; modern building to confirm",
+        "Historical information": "1918 brick garage/warehouse with three film-related tenants in 1948 and a wholesale popcorn business.",
+        "Uncertainty / further verification": "The 1938 garage's possible role in film distribution is conjectural; avoid presenting it as fact.",
+        "Primary source URL": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=-2133429587",
+        "Secondary source URL": null,
+        "osm_type": "way",
+        "display_name": "2330, 3rd Avenue, Belltown, Seattle, King County, Washington, 98121, United States",
+        "place_id": "405361357",
+        "class": "place",
+        "type": "house",
+        "road": "3rd Avenue",
+        "village": null,
+        "city_district": null,
+        "town": null,
+        "city": "Seattle",
+        "state": "Washington",
+        "country": "United States",
+        "postcode": "98121",
+        "site_category": "Film logistics"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.345637,
+          47.615564
+        ]
+      }
+    }
+  ]
+}

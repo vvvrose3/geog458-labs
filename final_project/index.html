@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seattle's Historic Film Row</title>
+
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
+
+  <style>
+    :root {
+      --charcoal: #211D20;
+      --cream: #F6E9D3;
+      --gold: #D2A76A;
+      --burgundy: #9E463E;
+      --line: #665344;
+      --muted: #C8BBAE;
+      --terracotta: #966D64;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: Georgia, serif;
+    }
+
+    /* HEADER */
+
+    header {
+      flex-shrink: 0;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-branding {
+      min-width: 0;
+    }
+
+    header .eyebrow,
+    .intro-modal .intro-eyebrow {
+      margin: 0 0 5px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    .intro-modal h2 {
+      margin: 0;
+      color: var(--cream);
+      font-size: 30px;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    .period-label {
+      margin: 7px 0 0;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .byline {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .about-button {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--gold);
+      font: 13px Georgia, serif;
+      cursor: pointer;
+    }
+
+    .about-button:hover,
+    .about-button:focus-visible {
+      background: #45353B;
+      border-color: var(--gold);
+    }
+
+    /* MAIN LAYOUT */
+
+    main {
+      display: grid;
+      grid-template-columns: 430px minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+    }
+
+    aside {
+      padding: 26px;
+      overflow-y: auto;
+      background: #292326;
+    }
+
+    aside h2 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 19px;
+      font-weight: normal;
+    }
+
+    aside p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .legend {
+      margin: 20px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    aside>section:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .chart-note,
+    .small-note,
+    #filter-summary {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    input[type="checkbox"],
+    input[type="range"] {
+      accent-color: var(--gold);
+    }
+
+    /* HISTORICAL FUNCTIONS AND CHART */
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      border: 1px solid var(--cream);
+      border-radius: 50%;
+    }
+
+    .function-row {
+      padding: 9px 0 12px;
+    }
+
+    .function-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .function-count {
+      margin-left: auto;
+    }
+
+    .function-bar {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .chart-track {
+      display: block;
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #484047;
+    }
+
+    .chart-fill {
+      display: block;
+      height: 100%;
+      border-radius: 5px;
+    }
+
+    .function-bar:hover .chart-fill {
+      filter: brightness(1.25);
+    }
+
+    .function-row.is-muted {
+      opacity: 0.4;
+    }
+
+    .function-row.is-selected {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .function-bar:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* HISTORICAL MAP CONTROLS */
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sheet-control {
+      margin: 15px 0 18px;
+    }
+
+    .sheet-control .legend-item {
+      margin-bottom: 9px;
+    }
+
+    .opacity-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opacity-row label {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .opacity-row input[type="range"] {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    /* SANBORN EXPLANATION */
+
+    .sanborn-explainer {
+      margin: 13px 0 18px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(33, 29, 32, 0.5);
+    }
+
+    .sanborn-explainer summary {
+      color: var(--gold);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sanborn-explainer summary:hover,
+    .sanborn-explainer summary:focus-visible {
+      color: var(--cream);
+    }
+
+    .sanborn-explainer p {
+      margin: 11px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .sanborn-key {
+      display: grid;
+      grid-template-columns: 14px minmax(0, 1fr);
+      gap: 9px 10px;
+      align-items: center;
+      margin: 12px 0;
+      color: var(--cream);
+      font-size: 12px;
+    }
+
+    .sanborn-swatch {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(246, 233, 211, 0.65);
+      border-radius: 2px;
+    }
+
+    /* SOURCES AND METHODOLOGY */
+
+    .sources-disclosure {
+      margin: 28px 0 8px;
+      padding: 16px;
+      border-top: 2px solid var(--gold);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 5px 5px;
+      background: rgba(33, 29, 32, 0.58);
+    }
+
+    .sources-heading {
+      position: relative;
+      padding-right: 24px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .sources-heading::-webkit-details-marker {
+      display: none;
+    }
+
+    .sources-heading::after {
+      position: absolute;
+      top: 17px;
+      right: 0;
+      content: '+';
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .sources-disclosure[open] .sources-heading::after {
+      content: '−';
+    }
+
+    .sources-eyebrow {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .sources-title {
+      color: var(--gold);
+      font-size: 19px;
+    }
+
+    .sources-summary {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .sources-body {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .source-note {
+      margin: 9px 0;
+    }
+
+    .source-note strong {
+      color: var(--cream);
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    a:hover {
+      color: #E7C18A;
+    }
+
+    /* MAIN MAP */
+
+    .map-area {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #reset-view {
+      position: absolute;
+      z-index: 3;
+      top: 10px;
+      right: 54px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--charcoal);
+      color: var(--cream);
+      font: 13px Georgia, serif;
+      cursor: pointer;
+    }
+
+    #reset-view:hover,
+    #reset-view:focus-visible {
+      background: #45353B;
+      border-color: var(--gold);
+    }
+
+    /* MAP ROTATION HINT */
+
+    .rotation-hint {
+      position: absolute;
+      z-index: 3;
+      top: 10px;
+      right: 205px;
+      left: auto;
+      bottom: auto;
+
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+
+      background: var(--charcoal);
+      color: var(--cream);
+
+      font: 13px Georgia, serif;
+      line-height: normal;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .rotation-hint strong {
+      color: var(--gold);
+      font-weight: normal;
+    }
+
+
+
+    /* FLOATING HISTORICAL SITE PANEL */
+
+    .site-panel {
+      position: absolute;
+      z-index: 4;
+      top: 60px;
+      right: 54px;
+      width: 330px;
+      max-width: calc(100% - 75px);
+      max-height: calc(100% - 85px);
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 5px;
+      background: rgba(41, 35, 38, 0.97);
+      color: var(--cream);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .site-panel[hidden] {
+      display: none;
+    }
+
+    .site-panel h2 {
+      padding-right: 24px;
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 21px;
+      font-weight: normal;
+      line-height: 1.3;
+    }
+
+    .site-panel p {
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .site-panel-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: none;
+      background: transparent;
+      color: var(--cream);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .site-panel-close:hover {
+      color: var(--gold);
+    }
+
+    .parcel-context {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .parcel-context p {
+      margin: 7px 0;
+      font-size: 12px;
+    }
+
+    .parcel-context a {
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    /* COLLAPSIBLE LOCATOR MAP */
+
+    .locator-inset {
+      position: absolute;
+      z-index: 3;
+      right: 14px;
+      bottom: 36px;
+      width: 278px;
+      max-width: calc(100% - 28px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #292326;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .locator-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      background: var(--charcoal);
+      color: var(--gold);
+      font: 13px Georgia, serif;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .locator-toggle:hover,
+    .locator-toggle:focus-visible {
+      background: #45353B;
+      outline-offset: -2px;
+    }
+
+    .locator-body {
+      padding: 6px;
+    }
+
+    #locator-map {
+      width: 100%;
+      height: 150px;
+      border: 1px solid var(--line);
+    }
+
+    .locator-note {
+      margin: 6px 3px 2px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .locator-inset.is-collapsed {
+      width: 178px;
+    }
+
+    .locator-inset.is-collapsed .locator-body {
+      display: none;
+    }
+
+    /* WELCOME / ABOUT DIALOG */
+
+    .intro-modal {
+      width: min(650px, calc(100vw - 32px));
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 38px 45px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      background: #292326;
+      color: var(--cream);
+      font-family: Georgia, serif;
+      text-align: center;
+      box-shadow: 0 15px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .intro-modal::backdrop {
+      background: rgba(15, 12, 15, 0.78);
+    }
+
+    .intro-modal h2 {
+      margin: 0 0 22px;
+    }
+
+    .intro-modal p:not(.intro-eyebrow) {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .intro-secondary {
+      color: var(--muted);
+    }
+
+    .intro-close {
+      position: absolute;
+      top: 13px;
+      right: 16px;
+      padding: 4px;
+      border: none;
+      background: transparent;
+      color: var(--cream);
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .intro-close:hover {
+      color: var(--gold);
+    }
+
+    .intro-explore {
+      display: block;
+      margin: 26px auto 0;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font: bold 15px Georgia, serif;
+      cursor: pointer;
+    }
+
+    .intro-explore:hover {
+      background: #E7C18A;
+    }
+
+    .intro-close:focus-visible,
+    .intro-explore:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 700px),
+    (hover: none) {
+      .rotation-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        height: auto;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+      }
+
+      aside {
+        overflow: visible;
+      }
+
+      .map-area {
+        height: 65vh;
+        min-height: 370px;
+        flex: none;
+      }
+
+      #reset-view {
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      .site-panel {
+        width: calc(100% - 75px);
+        padding: 16px;
+      }
+
+      .intro-modal {
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="header-content">
+
+      <div class="header-branding">
+        <p class="eyebrow">A Historical Atlas</p>
+
+        <h1>Seattle's Historic Film Row</h1>
+
+        <p class="period-label">
+          Belltown's film-distribution district · c. 1910s–1960s
+        </p>
+
+        <p class="byline">
+          Victoria Rose · University of Washington · 2026
+        </p>
+      </div>
+
+      <button type="button" id="about-button" class="about-button" aria-label="About this atlas"
+        title="About this atlas">
+        <span aria-hidden="true">ⓘ</span> About
+      </button>
+
+    </div>
+  </header>
+
+  <!-- WELCOME / ABOUT DIALOG -->
+
+  <dialog id="intro-modal" class="intro-modal" aria-labelledby="intro-title">
+    <button type="button" id="intro-close" class="intro-close" aria-label="Close introduction">
+      &times;
+    </button>
+
+    <p class="intro-eyebrow">A Historical Atlas</p>
+
+    <h2 id="intro-title">
+      Seattle's Historic Film Row
+    </h2>
+
+    <p>
+      From the 1910s into the 1960s, Seattle's Belltown neighborhood
+      served as a center for film distribution in the Pacific Northwest.
+      Film exchanges operated alongside theater suppliers, hotels,
+      and businesses that supported the industry.
+    </p>
+
+    <p class="intro-secondary">
+      Explore twelve selected historical sites alongside the city today.
+      The georeferenced 1950 Sanborn fire insurance maps show the
+      neighborhood at one moment in time; not every business operated
+      in that exact year.
+    </p>
+
+    <button type="button" id="intro-explore" class="intro-explore" autofocus>
+      Explore the Map
+    </button>
+  </dialog>
+
+  <main>
+
+    <!-- SIDEBAR -->
+
+    <aside>
+
+      <!-- HISTORICAL FUNCTIONS -->
+
+      <section class="legend" aria-label="Historical functions">
+
+        <h2>Historical Functions</h2>
+
+        <p class="chart-note">
+          Explore 12 selected historical sites by function.
+          Counts reflect this research sample, not every Film Row business.
+          Check categories to show or hide sites; click a bar to isolate
+          its category, then click again to restore all.
+        </p>
+
+        <div id="category-chart"></div>
+
+        <p id="filter-summary" aria-live="polite">
+          Loading historical sites…
+        </p>
+
+      </section>
+
+      <!-- HISTORICAL SANBORN MAPS -->
+
+      <section class="legend" aria-label="Historical maps">
+
+        <h2>Historical Maps</h2>
+
+        <p class="chart-note">
+          Explore Film Row on georeferenced 1950 Sanborn maps.
+          Adjust each sheet to compare the past with today's streets.
+        </p>
+
+        <!-- SANBORN EXPLANATION -->
+
+        <details class="sanborn-explainer">
+
+          <summary>
+            ⓘ What do the Sanborn colors mean?
+          </summary>
+
+          <p>
+            Sanborn maps were made for fire insurance assessment.
+            They record buildings, materials, and fire-related details;
+            the printed colors describe construction, not
+            film-industry function.
+          </p>
+
+          <div class="sanborn-key" aria-label="Common Sanborn construction colors">
+            <span class="sanborn-swatch" style="background:#CE98A4"></span>
+            <span>Pink / red — brick</span>
+
+            <span class="sanborn-swatch" style="background:#E6CF78"></span>
+            <span>Yellow — wood frame</span>
+
+            <span class="sanborn-swatch" style="background:#89AFC4"></span>
+            <span>Blue — stone, concrete, or cinder block</span>
+          </div>
+
+          <p>
+            These are general conventions; check a sheet's original
+            annotations and key for specific features. The colored
+            site points use a separate classification system.
+          </p>
+
+          <p>
+            <a href="https://guides.loc.gov/fire-insurance-maps/sanborn-interpreting" target="_blank"
+              rel="noopener noreferrer">
+              Library of Congress: Reading Sanborn maps
+            </a>
+          </p>
+
+        </details>
+
+        <!-- SHEET 133 -->
+
+        <div class="sheet-control">
+
+          <label class="legend-item" for="sanborn-133-toggle">
+            <input type="checkbox" id="sanborn-133-toggle" checked>
+            Sheet 133 — Western Film Row
+          </label>
+
+          <div class="opacity-row">
+            <label for="sanborn-133-opacity">
+              Opacity:
+              <span id="sanborn-133-opacity-value">85%</span>
+            </label>
+
+            <input type="range" id="sanborn-133-opacity" min="0" max="100" value="85" step="5">
+          </div>
+
+        </div>
+
+        <!-- SHEET 213 -->
+
+        <div class="sheet-control">
+
+          <label class="legend-item" for="sanborn-213-toggle">
+            <input type="checkbox" id="sanborn-213-toggle" checked>
+            Sheet 213 — Eastern Film Row
+          </label>
+
+          <div class="opacity-row">
+            <label for="sanborn-213-opacity">
+              Opacity:
+              <span id="sanborn-213-opacity-value">85%</span>
+            </label>
+
+            <input type="range" id="sanborn-213-opacity" min="0" max="100" value="85" step="5">
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SOURCES AND METHODOLOGY -->
+
+      <details class="sources-disclosure" id="sources-method">
+
+        <summary class="sources-heading">
+          <span class="sources-eyebrow">
+            Research &amp; Documentation
+          </span>
+
+          <span class="sources-title">
+            Sources &amp; Method
+          </span>
+
+          <span class="sources-summary">
+            Archival sources, parcel data, and interpretation
+          </span>
+        </summary>
+
+      <div class="sources-body">
+
+        <p class="small-note source-note">
+          <strong>Historical sites:</strong>
+          Twelve selected locations compiled from the
+          <a href="https://web.seattle.gov/DPD/HistoricalSite/default.aspx" target="_blank" rel="noopener noreferrer">
+            City of Seattle Historical Sites database
+          </a>
+          (Department of Neighborhoods), associated historic
+          property surveys, and Peter Blecha's
+          <a href="https://historylink.org/File/20456" target="_blank" rel="noopener noreferrer">
+            "Seattle's Film Row and its Rendezvous Cafe and
+            Jewel Box Theater"
+          </a>
+          (HistoryLink, 2017). Individual historical source
+          records are linked in the site information panels.
+          Locations and classifications were compiled into
+          <code>film_row_sites.geojson</code>.
+        </p>
+
+        <p class="small-note source-note">
+          <strong>Historical maps:</strong>
+          Sanborn Map Company,
+          <em>Sanborn Fire Insurance Map from Seattle,
+            King County, Washington</em> (1950), Volume 2,
+          <a href="https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Seattle,_King_County,_Washington,_1950,_Volume_2,_Plate_0133.jpg"
+            target="_blank" rel="noopener noreferrer">
+            Plate 133
+          </a>
+          and
+          <a href="https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Seattle,_King_County,_Washington,_1950,_Volume_2,_Plate_0213.jpg"
+            target="_blank" rel="noopener noreferrer">
+            Plate 213
+          </a>.
+          Original scans from the Library of Congress,
+          Geography and Map Division, Sanborn Maps Collection.
+        </p>
+
+        <p class="small-note source-note">
+          <strong>Present-day parcels:</strong>
+          <a href="https://www5.kingcounty.gov/SDC?Layer=parcel_area" target="_blank" rel="noopener noreferrer">
+            King County GIS, Parcel (parcel_area)
+          </a>,
+          maintained by the King County Department of
+          Assessments. Parcel polygons were matched to
+          historical locations using documented addresses
+          and parcel identification numbers (PINs).
+          Boundaries represent approximate present-day tax
+          parcels, not historical building footprints or
+          surveyed property boundaries.
+        </p>
+
+        <p class="small-note source-note">
+          <strong>Unmatched locations:</strong>
+          I was able to match nine of the twelve locations to present-day
+          parcels. For the remaining three, the historical location could
+          not be confidently associated with a single modern parcel.
+          These locations remain mapped as historical points
+          without an associated parcel outline.
+        </p>
+
+        <p id="parcel-status" class="small-note" aria-live="polite">
+          Retrieving current parcel boundaries…
+        </p>
+
+        <p class="small-note source-note">
+          <strong>Cartographic method:</strong>
+          I georeferenced the original Sanborn scans in QGIS
+          using ground control points. Some sections needed
+          to be processed separately, then clipped and combined
+          into the final maps. I chose to keep the original
+          scan borders, annotations, and paper texture rather
+          than removing them, as I wanted the maps to retain
+          their archival character. The finished rasters were
+          published as Mapbox tilesets and combined with
+          historical site locations, present-day parcel data,
+          and interactive controls using Mapbox GL JS.
+        </p>
+
+        <p class="small-note source-note">
+          <strong>Research limitations:</strong>
+          I selected twelve historical sites to explore Film Row,
+          rather than attempting to map every business that operated in the district.
+          Historical businesses operated across different
+          decades; the 1950 Sanborn maps provide a single
+          cartographic reference period. Locations and
+          present-day parcel matches should not be
+          interpreted as exact historical building boundaries.
+        </p>
+
+      </div>
+
+
+      </details>
+
+    </aside>
+
+    <!-- MAIN INTERACTIVE MAP -->
+
+    <div class="map-area">
+
+      <div id="map" aria-label="Interactive map of Seattle Film Row"></div>
+
+      <button type="button" id="reset-view">
+        Return to Film Row
+      </button>
+
+      <!-- ROTATION HINT -->
+    <div class="rotation-hint" role="note">
+      <strong>↻ Rotate:</strong> Right-click + drag
+    </div>
+
+
+      <!-- FLOATING SITE INFORMATION -->
+
+      <section id="site-details" class="site-panel" aria-label="Selected historical location" aria-live="polite" hidden>
+
+        <button type="button" id="close-site-details" class="site-panel-close" aria-label="Close location details">
+          &times;
+        </button>
+
+        <div id="site-content"></div>
+
+      </section>
+
+      <!-- COLLAPSIBLE SEATTLE LOCATOR -->
+
+      <section id="locator-inset" class="locator-inset" aria-label="Inset map locating Film Row within Seattle">
+
+        <button type="button" id="locator-toggle" class="locator-toggle" aria-controls="locator-body"
+          aria-expanded="true">
+          <span>Film Row in Seattle</span>
+          <span id="locator-toggle-symbol" aria-hidden="true">−</span>
+        </button>
+
+        <div id="locator-body" class="locator-body">
+
+          <div id="locator-map" role="img" aria-label="Map showing Belltown and the approximate Film Row research area">
+          </div>
+
+          <p class="locator-note">
+            Brown outline: approximate research extent,
+            not an official historic district boundary.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    // =========================================
+    // MAPBOX CONFIGURATION
+    // =========================================
+
+    mapboxgl.accessToken =
+      'pk.eyJ1IjoidnZ2cm9zZTMiLCJhIjoiY211d3o2cWtuMDM4bTJ5b2J1ZzFkbnF5MiJ9.zohqJ3O5rBZqHsdbcDcwnQ';
+
+    let filmRowCenter = [-122.3465, 47.6145];
+
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/light-v11',
+      projection: 'mercator',
+      center: filmRowCenter,
+      zoom: 15.5
+    });
+
+    map.addControl(
+      new mapboxgl.NavigationControl(),
+      'top-right'
+    );
+
+    map.addControl(
+      new mapboxgl.ScaleControl({
+        maxWidth: 100,
+        unit: 'imperial'
+      }),
+      'bottom-left'
+    );
+
+    // =========================================
+    // COLLAPSIBLE SEATTLE LOCATOR
+    // =========================================
+
+    const locatorInset =
+      document.getElementById('locator-inset');
+
+    const locatorToggle =
+      document.getElementById('locator-toggle');
+
+    const locatorSymbol =
+      document.getElementById('locator-toggle-symbol');
+
+    let locatorBounds = null;
+
+    function setLocatorCollapsed(collapsed) {
+
+      locatorInset.classList.toggle(
+        'is-collapsed',
+        collapsed
+      );
+
+      locatorToggle.setAttribute(
+        'aria-expanded',
+        String(!collapsed)
+      );
+
+      locatorSymbol.textContent = collapsed ? '+' : '−';
+    }
+
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      setLocatorCollapsed(true);
+    }
+
+    const locatorMap = new mapboxgl.Map({
+      container: 'locator-map',
+      style: 'mapbox://styles/mapbox/light-v11',
+      projection: 'mercator',
+      center: [-122.337, 47.613],
+      zoom: 11.3,
+      interactive: false
+    });
+
+    locatorToggle.addEventListener('click', () => {
+
+      const collapseNow =
+        !locatorInset.classList.contains('is-collapsed');
+
+      setLocatorCollapsed(collapseNow);
+
+      if (!collapseNow) {
+
+        requestAnimationFrame(() => {
+
+          locatorMap.resize();
+
+          if (locatorBounds) {
+            locatorMap.fitBounds(locatorBounds, {
+              padding: 25,
+              maxZoom: 12.5,
+              duration: 0
+            });
+          }
+
+        });
+
+      }
+
+    });
+
+    // =========================================
+    // LOCATOR STUDY AREA POLYGON
+    // =========================================
+
+    locatorMap.on('load', async () => {
+
+      try {
+
+        const response = await fetch(
+          './data/film_row_sites.geojson'
+        );
+
+        if (!response.ok) {
+          throw new Error('Could not load historical sites');
+        }
+
+        const data = await response.json();
+
+        const coordinates = data.features
+          .filter(feature => feature.geometry?.type === 'Point')
+          .map(feature => feature.geometry.coordinates)
+          .filter(coord =>
+            Array.isArray(coord) &&
+            Number.isFinite(coord[0]) &&
+            Number.isFinite(coord[1])
+          );
+
+        if (!coordinates.length) {
+          throw new Error('No valid site coordinates found');
+        }
+
+        const longitudes = coordinates.map(c => c[0]);
+        const latitudes = coordinates.map(c => c[1]);
+
+        const west = Math.min(...longitudes) - 0.0004;
+        const east = Math.max(...longitudes) + 0.0004;
+        const south = Math.min(...latitudes) - 0.0003;
+        const north = Math.max(...latitudes) + 0.0003;
+
+        const studyArea = {
+          type: 'Feature',
+          properties: {
+            name: 'Approximate Film Row Study Area'
+          },
+          geometry: {
+            type: 'Polygon',
+            coordinates: [[
+              [west, south],
+              [east, south],
+              [east, north],
+              [west, north],
+              [west, south]
+            ]]
+          }
+        };
+
+        locatorMap.addSource('film-row-study-area', {
+          type: 'geojson',
+          data: studyArea
+        });
+
+        locatorMap.addLayer({
+          id: 'study-area-fill',
+          type: 'fill',
+          source: 'film-row-study-area',
+          paint: {
+            'fill-color': '#966D64',
+            'fill-opacity': 0.09
+          }
+        });
+
+        locatorMap.addLayer({
+          id: 'study-area-outline',
+          type: 'line',
+          source: 'film-row-study-area',
+          paint: {
+            'line-color': '#966D64',
+            'line-width': 2,
+            'line-opacity': 0.82
+          }
+        });
+
+        locatorBounds = [
+          [west, south],
+          [east, north]
+        ];
+
+        if (!locatorInset.classList.contains('is-collapsed')) {
+
+          locatorMap.resize();
+
+          locatorMap.fitBounds(locatorBounds, {
+            padding: 25,
+            maxZoom: 12.5,
+            duration: 0
+          });
+
+        }
+
+      } catch (error) {
+        console.error('Locator map error:', error);
+      }
+
+    });
+
+    // =========================================
+    // RESET MAIN MAP VIEW
+    // =========================================
+
+    document.getElementById('reset-view')
+      .addEventListener('click', () => {
+
+        map.easeTo({
+          center: filmRowCenter,
+          zoom: 15.5,
+          bearing: 0,
+          pitch: 0,
+          duration: 800
+        });
+
+      });
+
+    // =========================================
+    // HISTORICAL SITE / PARCEL MATCHES
+    // =========================================
+
+    // Modern parcels are not historical building footprints.
+    // Sites with uncertain parcel matches remain unmatched.
+
+    const parcelMatches = {
+
+      FR01: {
+        pin: null,
+        note:
+          'The early Pathé address is documented, but a unique current parcel has not been confirmed.'
+      },
+
+      FR02: {
+        pin: null,
+        historicPin: '1977201105',
+        note:
+          'The city survey records this former parcel. The Pathé building was later demolished; the present-day parcel configuration is unverified.'
+      },
+
+      FR03: {
+        pin: null,
+        note:
+          'The Canterbury Building stood on the west side of Second Avenue between Battery and Wall Streets. The site was later redeveloped as Belltown Court, so a single present-day parcel would not accurately represent the original building.'
+      },
+
+      FR04: {
+        pin: '0656000230',
+        note:
+          'RKO: matched to the City historical survey address. The survey prints an extra zero; a City Clerk assessment record confirms the ten-digit PIN.'
+      },
+
+      FR05: {
+        pin: '0656000235',
+        note:
+          'B. F. Shearer / Jewel Box: City historical survey parcel.'
+      },
+
+      FR06: {
+        pin: '0655000055',
+        note:
+          'National Theater / Western Poster: City historical survey parcel.'
+      },
+
+      FR07: {
+        pin: '0655000050',
+        note:
+          'Lorraine Hotel: City historical survey parcel.'
+      },
+
+      FR08: {
+        pin: '0655000045',
+        note:
+          "MGM / Loew's: City historical survey parcel."
+      },
+
+      FR09: {
+        pin: '0655000043',
+        note:
+          'Paramount: City historical survey parcel.'
+      },
+
+      FR10: {
+        pin: '0656000195',
+        note:
+          'Principal Picture Exchange / National Screen Service: City historical survey parcel.'
+      },
+
+      FR11: {
+        pin: '0656000250',
+        note:
+          'Buena Vista: City historical survey parcel.'
+      },
+
+      FR12: {
+        pin: '0656000585',
+        note:
+          'Northwest Film Service: current King County parcel also confirmed in the map viewer.'
+      }
+
+    };
+
+    const parcelService =
+      'https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_AREA_439/FeatureServer/0/query';
+
+    // =========================================
+    // MAIN MAP LAYERS
+    // =========================================
+
+    map.on('load', () => {
+
+      // =========================================
+      // SANBORN SHEET 133
+      // =========================================
+
+      map.addSource('sanborn-133', {
+        type: 'raster',
+        tiles: [
+          `https://api.mapbox.com/v4/vvvrose3.a02vef/{z}/{x}/{y}.png?access_token=${mapboxgl.accessToken}`
+        ],
+        tileSize: 256,
+        bounds: [
+          -122.35005, 47.61154,
+          -122.34377, 47.61569
+        ]
+      });
+
+      map.addLayer({
+        id: 'sanborn-133-overlay',
+        type: 'raster',
+        source: 'sanborn-133',
+        paint: {
+          'raster-opacity': 0.85,
+          'raster-fade-duration': 0
+        }
+      });
+
+      // =========================================
+      // SANBORN SHEET 213
+      // =========================================
+
+      map.addSource('sanborn-213', {
+        type: 'raster',
+        tiles: [
+          `https://api.mapbox.com/v4/vvvrose3.u78b7n/{z}/{x}/{y}.png?access_token=${mapboxgl.accessToken}`
+        ],
+        tileSize: 256
+      });
+
+      map.addLayer({
+        id: 'sanborn-213-overlay',
+        type: 'raster',
+        source: 'sanborn-213',
+        paint: {
+          'raster-opacity': 0.85,
+          'raster-fade-duration': 0
+        }
+      }, 'sanborn-133-overlay');
+
+      // =========================================
+      // INDEPENDENT SANBORN CONTROLS
+      // =========================================
+
+      function setupSanbornControls(sheet) {
+
+        const toggle = document.getElementById(
+          `sanborn-${sheet}-toggle`
+        );
+
+        const slider = document.getElementById(
+          `sanborn-${sheet}-opacity`
+        );
+
+        const value = document.getElementById(
+          `sanborn-${sheet}-opacity-value`
+        );
+
+        const layerId = `sanborn-${sheet}-overlay`;
+
+        toggle.addEventListener('change', () => {
+
+          map.setLayoutProperty(
+            layerId,
+            'visibility',
+            toggle.checked ? 'visible' : 'none'
+          );
+
+        });
+
+        slider.addEventListener('input', () => {
+
+          map.setPaintProperty(
+            layerId,
+            'raster-opacity',
+            Number(slider.value) / 100
+          );
+
+          value.textContent = `${slider.value}%`;
+
+        });
+
+      }
+
+      setupSanbornControls(133);
+      setupSanbornControls(213);
+
+      // =========================================
+      // PRESENT-DAY PARCEL SOURCE
+      // =========================================
+
+      map.addSource('present-day-parcels', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: []
+        },
+        promoteId: 'PIN'
+      });
+
+      map.addLayer({
+        id: 'parcel-fill',
+        type: 'fill',
+        source: 'present-day-parcels',
+        paint: {
+          'fill-color': '#D2A76A',
+
+          'fill-opacity': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            0.18,
+            ['boolean', ['feature-state', 'hover'], false],
+            0.09,
+            0.006
+          ]
+        }
+      });
+
+      map.addLayer({
+        id: 'parcel-outline',
+        type: 'line',
+        source: 'present-day-parcels',
+        paint: {
+
+          'line-color': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            '#F6CB75',
+            ['boolean', ['feature-state', 'hover'], false],
+            '#D2A76A',
+            '#9D8A7B'
+          ],
+
+          'line-width': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            4,
+            ['boolean', ['feature-state', 'hover'], false],
+            2.8,
+            1.3
+          ],
+
+          'line-opacity': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            1,
+            ['boolean', ['feature-state', 'hover'], false],
+            1,
+            0.27
+          ]
+
+        }
+      });
+
+      // =========================================
+      // HISTORICAL POINTS
+      // =========================================
+
+      map.addSource('sites', {
+        type: 'geojson',
+        data: './data/film_row_sites.geojson',
+        promoteId: 'Site ID'
+      });
+
+      map.addLayer({
+        id: 'historical-sites',
+        type: 'circle',
+        source: 'sites',
+
+        paint: {
+
+          'circle-radius': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            12,
+            ['boolean', ['feature-state', 'hover'], false],
+            10,
+            8
+          ],
+
+          'circle-color': [
+            'match',
+            ['get', 'site_category'],
+            'Film distribution', '#9E463E',
+            'Theater services', '#D2A76A',
+            'Hospitality', '#737C72',
+            'Film logistics', '#56778B',
+            '#999999'
+          ],
+
+          'circle-stroke-color': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            '#F6CB75',
+            '#F6E9D3'
+          ],
+
+          'circle-stroke-width': [
+            'case',
+            ['boolean', ['feature-state', 'selected'], false],
+            4,
+            2
+          ],
+
+          'circle-radius-transition': {
+            duration: 150
+          },
+
+          'circle-stroke-width-transition': {
+            duration: 150
+          }
+
+        }
+      });
+
+      // =========================================
+      // INTERACTION STATE
+      // =========================================
+
+      const chart =
+        document.getElementById('category-chart');
+
+      const summary =
+        document.getElementById('filter-summary');
+
+      const detailsPanel =
+        document.getElementById('site-details');
+
+      const siteContent =
+        document.getElementById('site-content');
+
+      const parcelStatus =
+        document.getElementById('parcel-status');
+
+      const categories = [
+        ['Film distribution', '#9E463E'],
+        ['Theater services', '#D2A76A'],
+        ['Hospitality', '#737C72'],
+        ['Film logistics', '#56778B']
+      ];
+
+      const counts = Object.fromEntries(
+        categories.map(([name]) => [name, 0])
+      );
+
+      const categoryFilters = [];
+      const sitesByPin = new Map();
+      const siteCoordinatesById = new Map();
+
+      let totalSites = 0;
+      let selectedSite = null;
+      let hoveredSiteId = null;
+      let hoveredParcelPin = null;
+
+      const availableParcels = new Set();
+
+      let parcelCollection = {
+        type: 'FeatureCollection',
+        features: []
+      };
+
+      // =========================================
+      // OPTIONAL PARCEL GEOJSON EXPORT
+      // =========================================
+
+      window.downloadFilmRowParcels = () => {
+
+        if (!parcelCollection.features.length) {
+          console.warn('No parcel boundaries have loaded yet.');
+          return;
+        }
+
+        const blob = new Blob(
+          [JSON.stringify(parcelCollection, null, 2)],
+          { type: 'application/geo+json' }
+        );
+
+        const objectUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+
+        link.href = objectUrl;
+        link.download = 'film_row_parcels.geojson';
+
+        document.body.appendChild(link);
+
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+          URL.revokeObjectURL(objectUrl);
+        }, 1500);
+
+      };
+
+      // =========================================
+      // PARCEL MATCH LOOKUP
+      // =========================================
+
+      function sitePin(site) {
+
+        return parcelMatches[
+          site?.['Site ID']
+        ]?.pin || null;
+
+      }
+
+      // =========================================
+      // CLEAR HOVER
+      // =========================================
+
+      function clearHover() {
+
+        if (hoveredSiteId !== null) {
+
+          map.setFeatureState(
+            {
+              source: 'sites',
+              id: hoveredSiteId
+            },
+            { hover: false }
+          );
+
+        }
+
+        if (
+          hoveredParcelPin &&
+          availableParcels.has(hoveredParcelPin)
+        ) {
+
+          map.setFeatureState(
+            {
+              source: 'present-day-parcels',
+              id: hoveredParcelPin
+            },
+            { hover: false }
+          );
+
+        }
+
+        hoveredSiteId = null;
+        hoveredParcelPin = null;
+
+        map.getCanvas().style.cursor = '';
+
+      }
+
+      // =========================================
+      // HOVER POINT AND PARCEL TOGETHER
+      // =========================================
+
+      function setHover(site) {
+
+        const siteId = site?.['Site ID'] || null;
+        const pin = sitePin(site);
+
+        if (
+          siteId === hoveredSiteId &&
+          pin === hoveredParcelPin
+        ) {
+          return;
+        }
+
+        clearHover();
+
+        if (!siteId) return;
+
+        hoveredSiteId = siteId;
+        hoveredParcelPin = pin;
+
+        map.setFeatureState(
+          { source: 'sites', id: siteId },
+          { hover: true }
+        );
+
+        if (pin && availableParcels.has(pin)) {
+
+          map.setFeatureState(
+            {
+              source: 'present-day-parcels',
+              id: pin
+            },
+            { hover: true }
+          );
+
+        }
+
+        map.getCanvas().style.cursor = 'pointer';
+
+      }
+
+      // =========================================
+      // CLEAR SELECTED SITE
+      // =========================================
+
+      function clearSelection() {
+
+        if (selectedSite) {
+
+          map.setFeatureState(
+            {
+              source: 'sites',
+              id: selectedSite['Site ID']
+            },
+            { selected: false }
+          );
+
+          const pin = sitePin(selectedSite);
+
+          if (pin && availableParcels.has(pin)) {
+
+            map.setFeatureState(
+              {
+                source: 'present-day-parcels',
+                id: pin
+              },
+              { selected: false }
+            );
+
+          }
+
+        }
+
+        selectedSite = null;
+        detailsPanel.hidden = true;
+
+        chart.querySelectorAll('.function-row').forEach(row => {
+          row.classList.remove('is-selected');
+        });
+
+      }
+
+      // =========================================
+      // HISTORICAL INFORMATION PANEL
+      // =========================================
+
+      function renderSiteDetails(site) {
+
+        const heading = document.createElement('h2');
+        heading.textContent =
+          site['Site name'] || 'Historical site';
+
+        const address = document.createElement('p');
+        address.textContent =
+          site['Historical location'] || '';
+
+        const description = document.createElement('p');
+        description.textContent =
+          site['Historical information'] || '';
+
+        const match = parcelMatches[site['Site ID']];
+
+        const context = document.createElement('div');
+        context.className = 'parcel-context';
+
+        const label = document.createElement('p');
+        const note = document.createElement('p');
+
+        if (match?.pin) {
+
+          const isLoaded =
+            availableParcels.has(match.pin);
+
+          label.textContent = isLoaded
+            ? `Present-day parcel: ${match.pin}`
+            : `Survey-listed parcel: ${match.pin} (current outline unavailable)`;
+
+          note.textContent = isLoaded
+            ? 'Gold selection outline indicates the current approximate tax parcel, not the historic building footprint.'
+            : 'The historical survey identifies this parcel number, but no matching current boundary was returned. The parcel may have changed or the service may be unavailable.';
+
+          const link = document.createElement('a');
+
+          link.textContent =
+            'View parcel in King County Parcel Viewer';
+
+          link.href =
+            `https://gismaps.kingcounty.gov/parcelviewer2/?pin=${encodeURIComponent(match.pin)}`;
+
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          context.append(label, note, link);
+
+        } else if (match?.historicPin) {
+
+          label.textContent =
+            `Historic survey parcel: ${match.historicPin}`;
+
+          note.textContent = match.note;
+
+          context.append(label, note);
+
+        } else {
+
+          label.textContent =
+            'Historical location - no single current parcel';
+
+          note.textContent =
+            match?.note ||
+            'A parcel-to-site match has not been established.';
+
+          context.append(label, note);
+
+        }
+
+        // Link to historical primary source.
+
+        const historicalUrl = site['Primary source URL'];
+
+        if (
+          typeof historicalUrl === 'string' &&
+          /^https:\/\//i.test(historicalUrl)
+        ) {
+
+          const historicalSource =
+            document.createElement('a');
+
+          historicalSource.href = historicalUrl;
+          historicalSource.target = '_blank';
+          historicalSource.rel = 'noopener noreferrer';
+
+          historicalSource.textContent =
+            'View historical source';
+
+          context.appendChild(historicalSource);
+
+        }
+
+        siteContent.replaceChildren(
+          heading,
+          address,
+          description,
+          context
+        );
+
+      }
+
+      // =========================================
+      // SELECT POINT AND PARCEL TOGETHER
+      // =========================================
+
+      function selectSite(site) {
+
+        if (!site) return;
+
+        clearSelection();
+
+        selectedSite = site;
+
+        map.setFeatureState(
+          {
+            source: 'sites',
+            id: site['Site ID']
+          },
+          { selected: true }
+        );
+
+        const pin = sitePin(site);
+
+        if (pin && availableParcels.has(pin)) {
+
+          map.setFeatureState(
+            {
+              source: 'present-day-parcels',
+              id: pin
+            },
+            { selected: true }
+          );
+
+        }
+
+        renderSiteDetails(site);
+
+        detailsPanel.hidden = false;
+
+        // Smooth camera movement toward the selected site.
+
+        const coordinates = siteCoordinatesById.get(
+          site['Site ID']
+        );
+
+        if (coordinates) {
+
+          const mapWidth =
+            map.getContainer().clientWidth;
+
+          map.easeTo({
+            center: coordinates,
+            zoom: Math.max(map.getZoom(), 16.5),
+            offset: mapWidth > 600 ? [-140, 0] : [0, 90],
+            duration: 650
+          });
+
+        }
+
+        chart.querySelectorAll('.function-row').forEach(row => {
+
+          row.classList.toggle(
+            'is-selected',
+            row.dataset.category === site.site_category
+          );
+
+        });
+
+      }
+
+      // =========================================
+      // LINKED CATEGORY FILTERS
+      // =========================================
+
+      function updateCategoryView() {
+
+        const active = categoryFilters
+          .filter(box => box.checked)
+          .map(box => box.value);
+
+        // Filter historical points.
+
+        map.setFilter('historical-sites', [
+          'in',
+          ['get', 'site_category'],
+          ['literal', active]
+        ]);
+
+        // Synchronize parcel visibility.
+
+        const visiblePins = [...sitesByPin.entries()]
+          .filter(([, site]) =>
+            active.includes(site.site_category)
+          )
+          .map(([pin]) => pin);
+
+        for (
+          const layerId of [
+            'parcel-fill',
+            'parcel-outline'
+          ]
+        ) {
+
+          map.setFilter(layerId, [
+            'in',
+            ['get', 'PIN'],
+            ['literal', visiblePins]
+          ]);
+
+        }
+
+        if (
+          selectedSite &&
+          !active.includes(selectedSite.site_category)
+        ) {
+          clearSelection();
+        }
+
+        if (hoveredSiteId) {
+          clearHover();
+        }
+
+        const visibleCount = active.reduce(
+          (sum, category) => sum + counts[category],
+          0
+        );
+
+        summary.textContent =
+          `Showing ${visibleCount} of ${totalSites} researched sites.`;
+
+        chart.querySelectorAll('.function-row').forEach(row => {
+
+          const category = row.dataset.category;
+
+          row.classList.toggle(
+            'is-muted',
+            !active.includes(category)
+          );
+
+          row.classList.toggle(
+            'is-selected',
+            category === selectedSite?.site_category
+          );
+
+          row.querySelector('.function-bar').setAttribute(
+            'aria-pressed',
+            String(
+              active.length === 1 &&
+              active[0] === category
+            )
+          );
+
+        });
+
+      }
+
+      // =========================================
+      // LOAD SITES AND BUILD CATEGORY CHART
+      // =========================================
+
+      fetch('./data/film_row_sites.geojson')
+
+        .then(response => {
+
+          if (!response.ok) {
+            throw new Error('Could not load site data');
+          }
+
+          return response.json();
+
+        })
+
+        .then(data => {
+
+          totalSites = data.features.length;
+
+          // Count sites and connect parcels.
+
+          for (const feature of data.features) {
+
+            const site = feature.properties;
+            const category = site.site_category;
+
+            if (
+              feature.geometry?.type === 'Point' &&
+              Array.isArray(feature.geometry.coordinates)
+            ) {
+
+              siteCoordinatesById.set(
+                site['Site ID'],
+                feature.geometry.coordinates
+              );
+
+            }
+
+            if (category in counts) {
+              counts[category]++;
+            }
+
+            const pin = sitePin(site);
+
+            if (pin) {
+              sitesByPin.set(pin, site);
+            }
+
+          }
+
+          // Center map on researched site extent.
+
+          const coords = data.features
+            .filter(feature =>
+              feature.geometry?.type === 'Point'
+            )
+            .map(feature =>
+              feature.geometry.coordinates
+            )
+            .filter(coord =>
+              Number.isFinite(coord[0]) &&
+              Number.isFinite(coord[1])
+            );
+
+          if (coords.length) {
+
+            filmRowCenter = [
+              (
+                Math.min(...coords.map(c => c[0])) +
+                Math.max(...coords.map(c => c[0]))
+              ) / 2,
+
+              (
+                Math.min(...coords.map(c => c[1])) +
+                Math.max(...coords.map(c => c[1]))
+              ) / 2
+            ];
+
+            map.jumpTo({
+              center: filmRowCenter
+            });
+
+          }
+
+          const maxCount = Math.max(
+            1,
+            ...Object.values(counts)
+          );
+
+          // Build combined chart and thematic legend.
+
+          for (const [name, color] of categories) {
+
+            const row = document.createElement('div');
+
+            row.className = 'function-row';
+            row.dataset.category = name;
+
+            const label = document.createElement('label');
+            label.className = 'function-heading';
+
+            const checkbox = document.createElement('input');
+
+            checkbox.type = 'checkbox';
+            checkbox.className = 'category-filter';
+            checkbox.value = name;
+            checkbox.checked = true;
+
+            checkbox.addEventListener(
+              'change',
+              updateCategoryView
+            );
+
+            categoryFilters.push(checkbox);
+
+            const dot = document.createElement('span');
+
+            dot.className = 'dot';
+            dot.style.background = color;
+
+            const title = document.createElement('span');
+            title.textContent = name;
+
+            const count = document.createElement('strong');
+
+            count.className = 'function-count';
+            count.textContent = counts[name];
+
+            label.append(
+              checkbox,
+              dot,
+              title,
+              count
+            );
+
+            const bar = document.createElement('button');
+
+            bar.type = 'button';
+            bar.className = 'function-bar';
+
+            bar.setAttribute(
+              'aria-label',
+              `Isolate ${name}`
+            );
+
+            bar.setAttribute('aria-pressed', 'false');
+
+            const track = document.createElement('span');
+            track.className = 'chart-track';
+
+            const fill = document.createElement('span');
+            fill.className = 'chart-fill';
+
+            fill.style.background = color;
+
+            fill.style.width =
+              `${counts[name] / maxCount * 100}%`;
+
+            track.appendChild(fill);
+            bar.appendChild(track);
+
+            // Click once to isolate.
+            // Click again to restore all categories.
+
+            bar.addEventListener('click', () => {
+
+              const checked = categoryFilters.filter(
+                box => box.checked
+              );
+
+              const alreadyIsolated =
+                checked.length === 1 &&
+                checked[0].value === name;
+
+              categoryFilters.forEach(box => {
+
+                box.checked =
+                  alreadyIsolated ||
+                  box.value === name;
+
+              });
+
+              updateCategoryView();
+
+            });
+
+            row.append(label, bar);
+
+            chart.appendChild(row);
+
+          }
+
+          updateCategoryView();
+
+        })
+
+        .catch(error => {
+
+          console.error(
+            'Historical site data error:',
+            error
+          );
+
+          chart.textContent =
+            'Unable to load historical site data.';
+
+          summary.textContent =
+            'Check the filename and Live Server path.';
+
+        });
+
+      // =========================================
+      // LOAD KING COUNTY PARCEL POLYGONS
+      // =========================================
+
+      async function loadParcels() {
+
+        const knownPins = [...new Set(
+          Object.values(parcelMatches)
+            .map(value => value.pin)
+            .filter(Boolean)
+        )];
+
+        const polygons = new Map();
+
+        function addFeatures(data) {
+
+          if (
+            !data ||
+            !Array.isArray(data.features)
+          ) {
+            return;
+          }
+
+          for (const feature of data.features) {
+
+            const pin = String(
+              feature.properties?.PIN || ''
+            ).replace(/\D/g, '');
+
+            if (!knownPins.includes(pin)) {
+              continue;
+            }
+
+            if (
+              !['Polygon', 'MultiPolygon'].includes(
+                feature.geometry?.type
+              )
+            ) {
+              continue;
+            }
+
+            feature.id = pin;
+            feature.properties.PIN = pin;
+
+            polygons.set(pin, feature);
+
+          }
+
+        }
+
+        // First use locally saved parcels.
+
+        try {
+
+          const local = await fetch(
+            './data/film_row_parcels.geojson'
+          );
+
+          if (!local.ok) {
+
+            throw new Error(
+              `Local parcel file: ${local.status}`
+            );
+
+          }
+
+          addFeatures(await local.json());
+
+        } catch (error) {
+
+          console.warn(
+            'Could not load local parcel fallback:',
+            error
+          );
+
+        }
+
+        // Request only missing polygons from King County.
+
+        try {
+
+          const missingPins = knownPins.filter(
+            pin => !polygons.has(pin)
+          );
+
+          if (missingPins.length) {
+
+            const url = new URL(parcelService);
+
+            url.searchParams.set(
+              'where',
+              `PIN IN (${missingPins.map(
+                pin => `'${pin}'`
+              ).join(',')})`
+            );
+
+            url.searchParams.set('outFields', 'PIN');
+            url.searchParams.set('outSR', '4326');
+            url.searchParams.set('returnGeometry', 'true');
+            url.searchParams.set('f', 'geojson');
+
+            const response = await fetch(url.toString());
+
+            if (!response.ok) {
+
+              throw new Error(
+                `King County parcel request returned ${response.status}`
+              );
+
+            }
+
+            const remote = await response.json();
+
+            if (remote.error) {
+
+              throw new Error(
+                remote.error.message ||
+                'King County parcel query error'
+              );
+
+            }
+
+            addFeatures(remote);
+
+          }
+
+        } catch (error) {
+
+          console.warn(
+            'Additional King County parcel polygons unavailable:',
+            error
+          );
+
+        }
+
+        for (const pin of polygons.keys()) {
+          availableParcels.add(pin);
+        }
+
+        parcelCollection = {
+          type: 'FeatureCollection',
+          features: [...polygons.values()]
+        };
+
+        map.getSource('present-day-parcels').setData(
+          parcelCollection
+        );
+
+        // Restore selection if a site was clicked
+        // before its parcel finished loading.
+
+        if (
+          selectedSite &&
+          availableParcels.has(sitePin(selectedSite))
+        ) {
+
+          map.setFeatureState(
+            {
+              source: 'present-day-parcels',
+              id: sitePin(selectedSite)
+            },
+            { selected: true }
+          );
+
+          renderSiteDetails(selectedSite);
+
+        }
+
+        parcelStatus.textContent =
+          `Current parcel boundaries available: ${polygons.size} of ${knownPins.length} matched sites.`;
+
+        if (polygons.size < knownPins.length) {
+
+          parcelStatus.textContent +=
+            ' Some parcel IDs may have changed or the county service may be unavailable.';
+
+        }
+
+        console.info(
+          `King County parcels loaded: ${polygons.size}/${knownPins.length}`,
+          [...polygons.keys()]
+        );
+
+      }
+
+      loadParcels();
+
+      // =========================================
+      // LINKED POINT AND PARCEL HOVER
+      // =========================================
+
+      map.on('mousemove', event => {
+
+        const points = map.queryRenderedFeatures(
+          event.point,
+          { layers: ['historical-sites'] }
+        );
+
+        if (points.length) {
+
+          setHover(points[0].properties);
+          return;
+
+        }
+
+        if (map.getZoom() >= 16) {
+
+          const parcels = map.queryRenderedFeatures(
+            event.point,
+            { layers: ['parcel-fill'] }
+          );
+
+          if (parcels.length) {
+
+            const pin = parcels[0].properties.PIN;
+            const site = sitesByPin.get(pin);
+
+            if (site) {
+              setHover(site);
+              return;
+            }
+
+          }
+
+        }
+
+        clearHover();
+
+      });
+
+      map.on('mouseleave', clearHover);
+
+      // =========================================
+      // LINKED POINT AND PARCEL CLICK
+      // =========================================
+
+      map.on('click', event => {
+
+        const points = map.queryRenderedFeatures(
+          event.point,
+          { layers: ['historical-sites'] }
+        );
+
+        if (points.length) {
+
+          selectSite(points[0].properties);
+          return;
+
+        }
+
+        if (map.getZoom() >= 16) {
+
+          const parcels = map.queryRenderedFeatures(
+            event.point,
+            { layers: ['parcel-fill'] }
+          );
+
+          if (parcels.length) {
+
+            const site = sitesByPin.get(
+              parcels[0].properties.PIN
+            );
+
+            if (site) {
+              selectSite(site);
+            }
+
+          }
+
+        }
+
+      });
+
+      // Close floating historical site panel.
+
+      document.getElementById('close-site-details')
+        .addEventListener('click', clearSelection);
+
+    });
+
+    // =========================================
+    // WELCOME / ABOUT DIALOG
+    // =========================================
+
+    const introModal =
+      document.getElementById('intro-modal');
+
+    const aboutButton =
+      document.getElementById('about-button');
+
+    // Open introduction when the page loads.
+
+    window.addEventListener('DOMContentLoaded', () => {
+      introModal.showModal();
+    });
+
+    // Reopen from the header About button.
+
+    aboutButton.addEventListener('click', () => {
+
+      if (!introModal.open) {
+        introModal.showModal();
+      }
+
+    });
+
+    // Close with X.
+
+    document.getElementById('intro-close')
+      .addEventListener('click', () => {
+        introModal.close();
+      });
+
+    // Close with Explore the Map.
+
+    document.getElementById('intro-explore')
+      .addEventListener('click', () => {
+        introModal.close();
+      });
+
+    // Close when clicking outside the dialog.
+
+    introModal.addEventListener('click', event => {
+
+      const rect = introModal.getBoundingClientRect();
+
+      const clickedOutside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom;
+
+      if (clickedOutside) {
+        introModal.close();
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
