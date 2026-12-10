@@ -678,20 +678,23 @@
     @media (max-width: 700px) {
       body {
         height: auto;
+        min-height: 100dvh;
       }
 
       main {
         display: flex;
-        flex-direction: column;
+        flex-direction: column-reverse;
       }
 
       aside {
         overflow: visible;
+        padding: 22px 18px 30px;
       }
 
       .map-area {
-        height: 65vh;
-        min-height: 370px;
+        height: 60dvh;
+        min-height: 390px;
+        max-height: 620px;
         flex: none;
       }
 
@@ -701,14 +704,51 @@
       }
 
       .site-panel {
-        width: calc(100% - 75px);
+        top: auto;
+        bottom: 14px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        max-height: 52%;
         padding: 16px;
       }
 
+      .site-panel h2 {
+        font-size: 19px;
+        margin-bottom: 10px;
+      }
+
+      .site-panel p {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .locator-inset {
+        bottom: 12px;
+      }
+
       .intro-modal {
-        padding: 30px 24px;
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 26px 20px;
+      }
+
+      .intro-modal h2 {
+        font-size: 25px;
+        margin-bottom: 16px;
+      }
+
+      .intro-modal p:not(.intro-eyebrow) {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .intro-explore {
+        margin-top: 20px;
       }
     }
+
   </style>
 </head>
 
@@ -1081,7 +1121,8 @@
       style: 'mapbox://styles/mapbox/light-v11',
       projection: 'mercator',
       center: filmRowCenter,
-      zoom: 15.5
+      zoom: 15.5,
+      cooperativeGestures: window.matchMedia('(max-width: 700px)').matches
     });
 
     map.addControl(
@@ -1980,7 +2021,7 @@
           map.easeTo({
             center: coordinates,
             zoom: Math.max(map.getZoom(), 16.5),
-            offset: mapWidth > 600 ? [-140, 0] : [0, 90],
+            offset: mapWidth > 600 ? [-140, 0] : [0, -100],
             duration: 650
           });
 
